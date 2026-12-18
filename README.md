@@ -1,6 +1,15 @@
 # jd4rider Homebrew tap
 
-Nova is a Rust-native programming language with an LLVM backend and a desktop IDE.
+Nova is a native programming language with an LLVM backend and a desktop IDE.
+
+## Self-hosted CLI preview (Apple Silicon)
+
+```sh
+brew install jd4rider/tap/nova-preview
+nova-preview --version
+```
+
+This installs [v0.3.0-preview.1](https://github.com/jd4rider/nova/releases/tag/v0.3.0-preview.1) separately from the older `nova` and `nova-studio` packages. It requires macOS 15 or newer and the Xcode Command Line Tools for native builds.
 
 ## Studio + language together
 
