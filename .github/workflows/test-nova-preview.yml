@@ -1,0 +1,35 @@
+name: Test the Nova Apple Silicon preview formula
+
+on:
+  pull_request:
+    paths:
+      - Formula/nova-preview.rb
+      - .github/workflows/test-nova-preview.yml
+  push:
+    branches: [main]
+    paths:
+      - Formula/nova-preview.rb
+      - .github/workflows/test-nova-preview.yml
+
+permissions:
+  contents: read
+
+jobs:
+  install-and-run:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the exact formula and compile Hello World
+        shell: bash
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_ANALYTICS: "1"
+        run: |
+          test "$(uname -m)" = arm64
+          brew tap-new --no-git dot-test/nova-preview
+          install -m 0644 Formula/nova-preview.rb "$(brew --repository dot-test/nova-preview)/Formula/nova-preview.rb"
+          brew install dot-test/nova-preview/nova-preview
+          test "$(nova-preview --version)" = "nova 0.3.0-preview.1"
+          brew test dot-test/nova-preview/nova-preview
